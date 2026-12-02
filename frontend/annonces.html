@@ -1,106 +1,118 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title> </title>
+    <head lang="fr-CA">
+        <title>FermGeo - Annonces </title>
+        <link rel="icon" type="image/png" href="images/logo_fermgeo.png">
+        <link rel="stylesheet" href="CSS/fermgeo_annonce_style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
         <!--page header-->
-        <header>
-            <div class="">
+        <header class="navbar">
+            <!-- logo on the left -->
+            <div class="logo-container">
                 <img src="images/logo_fermgeo.png" alt="fermgeo icon">
             </div>
-            <nav class="">
-                <button>S'inscrire</button>
-                <button>Se connecter</button>
-                <button>Publier une annonce</button>
-            </ul>
-        </nav>
-        <nav class="">
-            <ul class="">
-                <li><a href="#">Accueil</a></li>  <!--- #: Placeholder link -->
-                <li><a href="#" class="active">Annonces</a></li>
-                <li><a href="#">A propos</a></li>
-                <li><a href="#">English</a></li>
-            </ul>
-        </nav>
+            <!--right column : navigation and buttons-->
+            <div class="header-right">
+                <!-- top bar-->
+                <div class="top-links">
+                    <button class="top-btn">S'inscrire</button>
+                    <button class="top-btn">Se connecter</button>
+                    <button class="top-btn">Publier une annonce</button>
+                </div>
+                <!-- bottom bar-->
+                <nav class="bottom-links">
+                    <a href="#" >Accueil</a>  <!--- #: Placeholder link -->
+                    <a href="#" class="active">Annonces</a>
+                    <a href="#">A propos</a>
+                    <a href="#">English</a>
+                </nav>
+            </div>
         </header>
         <!--main content-->
         <main>
             <!--SECTION 1: search announcement-->
-            <section>
+            <section class="search-section">
                 <h1> Decouvrez les produits locaux disponibles pres de chez vous !!!</h1>
-                <button>Rechercher un produit...</button>
+                <div class="search-bar">
+                    <button>Rechercher un produit...</button>
+                </div>
             </section>
             <!--SECTION 2: Recents annoucements-->
-            <section>
+            <section class="announcements-section">
                 <!--annoucement 1-->
                 <hr>
-                <div>
-                    <h3> Tomates </h3>
-                    <p><em>Recoltee aujourd'hui a Orleans</em></p>
-                    <p>Quantite: 10kg</p>
-                </div>
-                <div>
-                    <h3> 3$ / kg </h3>
-                    <p><em>Publie il y a 30 min</em></p>
-                    <button>Plus de details</button>
+                <div class="annonce">
+                    <div class="left-details-announce">
+                        <h3> Tomates </h3>
+                        <p><em>Recoltee aujourd'hui a Orleans</em></p>
+                        <p>Quantite: 10kg</p>
+                    </div>
+                    <div class="right-details-announce">
+                        <h3> 3$ / kg </h3>
+                        <p><em>Publie il y a 30 min</em></p>
+                        <button>Plus de details</button>
+                    </div>
                 </div>
                 <!--annoucement 2-->
                 <hr>
-                <div>
-                    <h3> Tomates </h3>
-                    <p><em>Recoltee aujourd'hui a Cumberland</em></p>
-                    <p>Quantite: 20kg</p>
-                </div>
-                <div>
-                    <h3> 3$ / kg </h3>
-                    <p><em>Publie il y a 50 min</em></p>
-                    <button>Plus de details</button>
+                <div class="annonce">
+                    <div class="left-details-announce">
+                        <h3> Tomates </h3>
+                        <p><em>Recoltee aujourd'hui a Cumberland</em></p>
+                        <p>Quantite: 20kg</p>
+                    </div>
+                    <div class="right-details-announce">
+                        <h3> 3$ / kg </h3>
+                        <p><em>Publie il y a 50 min</em></p>
+                        <button>Plus de details</button>
+                    </div>
                 </div>
                 <!--annoucement 3-->
                 <hr>
-                <div>
-                    <h3> Fraises </h3>
-                    <p><em>Recoltee aujourd'hui a Greenboro</em></p>
-                    <p>Quantite: 05kg</p>
-                </div>
-                <div>
-                    <h3> 7$ / kg </h3>
-                    <p><em>Publie il y a 01h05 min</em></p>
-                    <button>Plus de details</button>
+                <div class="annonce">
+                    <div class="left-details-announce">
+                        <h3> Fraises </h3>
+                        <p><em>Recoltee aujourd'hui a Greenboro</em></p>
+                        <p>Quantite: 05kg</p>
+                    </div>
+                    <div class="right-details-announce">
+                        <h3> 7$ / kg </h3>
+                        <p><em>Publie il y a 01h05 min</em></p>
+                        <button>Plus de details</button>
+                    </div>
                 </div>
                 <!--annoucement 4-->
                 <hr>
-                <div>
-                    <h3> Citrouilles </h3>
-                    <p><em>Recoltee aujourd'hui a Gatineau</em></p>
-                    <p>Quantite: 10kg</p>
-                </div>
-                <div>
-                    <h3> 5$ / kg </h3>
-                    <p><em>Publie il y a 02h00 min</em></p>
-                    <button>Plus de details</button>
+                <div class="annonce">
+                    <div class="left-details-announce">
+                        <h3> Citrouilles </h3>
+                        <p><em>Recoltee aujourd'hui a Gatineau</em></p>
+                        <p>Quantite: 10kg</p>
+                    </div>
+                    <div class="right-details-announce">
+                        <h3> 5$ / kg </h3>
+                        <p><em>Publie il y a 02h00 min</em></p>
+                        <button>Plus de details</button>
+                    </div>
                 </div>
                 <hr>
             </section>
         </main>
         <!--page footer-->
         <footer>
-            <nav>
-                <li><img src="images/logo_fermgeo.png" alt="fermgeo icon"></li>
-                <li><a href="#">Accueil</a></li>
-                <li><a href="#">Annonces</a></li>
-                <li><a href="#">A propos</a></li>
+            <nav class="footer-nav">
+                <img src="images/logo_fermgeo.png" alt="fermgeo icon">
+                <a href="#">Accueil</a>
+                <a href="#">Annonces</a>
+                <a href="#">A propos</a>
             </nav>
-            <section>
-                <ul>
-                    <li><a href="#">À propos de nous</a></li>
-                    <li><a href="#">Centre d'aide</a></li> 
-                    <li><a href="#">Contactez-nous</a></li>
-                </ul>
-            </section>
-            <section>
+            <section class="bottom-footer">
                 <small>© Copyright 2026 All Rights Reserved • Terms and conditions</small>
+                <small><a href="#">À propos de nous</a></small>
+                <small><a href="#">Centre d'aide</a></small>
+                <small><a href="#">Contactez-nous</a></small>
             </section>
         </footer>
     </body>

@@ -6,7 +6,6 @@
   --blue: #1F4F8C;      /* Primary Blue: important actions */
   --orange:#E67E4A;  /* Primary Orange: important actions */
   --orangelight:#F6A77A;  /* Primary Orange Light: hover effect */
-  --beige: #F6E6DC;  /* Beige: separators, secondary backgrounds and visual details */
   --white: #ffffff;
 }
 
@@ -145,4 +144,66 @@ main h1{
   text-align: left;
   margin-top: 25px;
   font-size: 20px;
+}
+
+/*---------- Individual Announcement ---------- */
+.annonce {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.right-details-announce {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px; /* space between the price, duration and the button */
+}
+.right-details-announce h3 {
+  margin: 0;
+}
+.right-details-announce button{
+  display: flex;
+  background-color: var(--white);
+  color: var(--blue);
+  border: bold;
+  border-radius: 20px;
+  padding: 1px 10px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+  font-size: 13px;
+}
+footer a {
+  text-decoration: none; 
+  color: var(--white);
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20%; /* space between the logo and the links */
+  padding: 10px 0;
+  list-style: none;
+}
+
+.footer-nav img{
+  display: flex;
+  align-items: center;
+  background-color: var(--blue);
+  height: 50px;
+}
+
+.bottom-footer {
+  display: flex;
+  flex-direction: row;
+  gap: 10%;
+  padding: 10px 0;
 }

@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* ---------- COLOURS ----------
+   fermGeo colours */
+:root {
+  --blue: #1F4F8C;      /* Primary Blue: important actions */
+  --orange:#E67E4A;  /* Primary Orange: important actions */
+  --orangelight:#F6A77A;  /* Primary Orange Light: hover effect */
+  --white: #ffffff;
+}
+
+/* ---------- HEADER ---------- */
+/* main container */
+.navbar {
+  display: flex;
+  align-items: stretch; /* write at the same height */
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+
+}
+
+/* logo gestion */
+.logo-container {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  background-color: var(--white);
+}
+
+.logo-container img {
+  height: 100px; 
+}
+
+/* right container takes the remaining space */
+.header-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* stack the two navs vertically */
+}
+
+/* top bar with buttons */
+.top-links {
+  background-color: var(--orangelight);
+  display: flex;
+  justify-content: flex-end; /* Align buttons to the right */
+  align-items: center;
+  gap: 15px; /* space between buttons */
+  padding: 10px 25px;
+}
+
+/*blue button style */
+.top-btn {
+  background-color: var(--blue);
+  color:var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+ 
+/* bottom navigation */
+.bottom-links {
+  background-color: var(--white);
+  display: flex;
+  justify-content: space-around; /* uniform distribution */
+  align-items: center;
+  padding: 15px 0;
+}
+
+.bottom-links a {
+  text-decoration: none; 
+  color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+}
+
+.bottom-links a.active {
+  color: var(--orange); /* Couleur orange pour le lien actif */
+  font-weight: bold;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+main {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--white);
+}
+/* ---------- Introduction section ---------- */
+main h1{
+  color: var(--blue);
+  text-align: center;
+  margin-top: 25px;
+  font-size: 30px;
+}
+
+.intro-section p {
+  text-align: center;
+}
+
+/* ---------- Search section ---------- */
+.search-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px; /* space between buttons */
+  padding: 10px 25px;
+}
+.search-section button {
+  background-color: var(--white);
+  color:var(--orange);
+  border-radius: 20px;
+  padding: 10px 200px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- Announcements section ---------- */
+.announcements-section hr {
+  border: 1px solid var(--orangelight);
+  margin: 20px 0;
+  color: var(--orange);
+}
+
+.announcements-section h2 {
+  color: var(--blue);
+  text-align: left;
+  margin-top: 25px;
+  font-size: 20px;
+}
+
+/*---------- Individual Announcement ---------- */
+.annonce {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.right-details-announce {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px; /* space between the price, duration and the button */
+}
+.right-details-announce h3 {
+  margin: 0;
+}
+.right-details-announce button{
+  display: flex;
+  background-color: var(--white);
+  color: var(--blue);
+  border: bold;
+  border-radius: 20px;
+  padding: 1px 10px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+  font-size: 13px;
+}
+footer a {
+  text-decoration: none; 
+  color: var(--white);
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20%; /* space between the logo and the links */
+  padding: 10px 0;
+  list-style: none;
+}
+
+.footer-nav img{
+  display: flex;
+  align-items: center;
+  background-color: var(--blue);
+  height: 50px;
+}
+
+.bottom-footer {
+  display: flex;
+  flex-direction: row;
+  gap: 10%;
+  padding: 10px 0;
+}

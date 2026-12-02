@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+/* ---------- COLOURS ----------
+   fermGeo colours */
+:root {
+  --blue: #1F4F8C;      /* Primary Blue: important actions */
+  --bluefonce: #16497B;  /*scrollbar thumb hover color */
+  --orange:#E67E4A;  /* Primary Orange: important actions */
+  --orangelight:#F6A77A;  /* Primary Orange Light: hover effect */
+  --white: #ffffff;
+}
+
+/* ---------- HEADER ---------- */
+/* main container */
+.navbar {
+  display: flex;
+  align-items: stretch; /* write at the same height */
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+
+}
+
+/* logo gestion */
+.logo-container {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  background-color: var(--white);
+}
+
+.logo-container img {
+  height: 100px; 
+}
+
+/* right container takes the remaining space */
+.header-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* stack the two navs vertically */
+}
+
+/* top bar with buttons */
+.top-links {
+  background-color: var(--orangelight);
+  display: flex;
+  justify-content: flex-end; /* Align buttons to the right */
+  align-items: center;
+  gap: 15px; /* space between buttons */
+  padding: 10px 25px;
+}
+
+/*blue button style */
+.top-btn {
+  background-color: var(--blue);
+  color:var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+/*hover effect for the buttons */
+.top-btn:hover {
+  color: var(--orangelight);
+  border: 1px solid var(--bluefonce);
+}
+ 
+/* bottom navigation */
+.bottom-links {
+  background-color: var(--white);
+  display: flex;
+  justify-content: space-around; /* uniform distribution */
+  align-items: center;
+  padding: 15px 0;
+}
+/*hover effect for the links */
+.bottom-links a:hover {
+  color: var(--orangelight);
+  text-decoration: underline;
+}
+
+.bottom-links a {
+  text-decoration: none; 
+  color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px;
+}
+
+
+/* ---------- MAIN CONTENT ---------- */
+
+main {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--white);
+}
+main h1{
+  color: var(--blue);
+  text-align: center;
+  margin-top: 25px;
+  font-size: 30px;
+}
+main hr {
+  border: 1px solid var(--orangelight);
+  margin: 20px 0;
+  color: var(--orange);
+}
+
+/* ---------- ANNOUNCEMENT PUBLICATION FORM ---------- */
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* space between form elements */
+  width: 50%; /* form width */
+  margin: auto; /* center the form */
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid;
+  border-radius: 10px;
+}
+.product-form input, .product-form textarea {
+  padding: 10px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  font-family: 'Poppins', sans-serif;
+}
+.product-form button {
+  background-color: var(--blue);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: large;
+  margin-top: 30px;
+}
+/* Hover effect for the button */
+.product-form button:hover {
+  background-color: var(--orangelight);
+  color: var(--bluefonce);
+  border: 1px solid var(--bluefonce);
+}
+.product-form label {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+  font-size: 13px;
+}
+footer a {
+  text-decoration: none; 
+  color: var(--white);
+}
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20%; /* space between the logo and the links */
+  padding: 10px 0;
+  list-style: none;
+}
+
+.footer-nav img{
+  display: flex;
+  align-items: center;
+  background-color: var(--blue);
+  height: 50px;
+}
+
+.bottom-footer {
+  display: flex;
+  flex-direction: row;
+  gap: 10%;
+  padding: 10px 0;
+}
+
+
+/* ---------- Custom Scrollbar ---------- */
+/* for Chrome, Edge, Safari and Opera */
+::-webkit-scrollbar {
+  width: 12px; 
+}
+
+::-webkit-scrollbar-track {
+  background: var(--white); /* Couleur de l'arrière-plan de la piste */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--blue); 
+  border-radius: 10px; 
+  border: 2px solid var(--white);
+}
+
+/* Change the color of the scrollbar thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bluefonce); 
+}
+
+/* Pour Firefox */
+html {
+  scrollbar-color: var(--blue) var(--white); /* 1er : couleur du curseur, 2e : couleur du fond */
+  scrollbar-width: auto;
+}

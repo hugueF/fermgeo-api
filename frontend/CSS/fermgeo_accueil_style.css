@@ -214,6 +214,11 @@ footer a {
   list-style: none;
 }
 
+.footer-nav a:hover {
+  color: var(--orangelight);
+  text-decoration: underline;
+}
+
 .footer-nav img{
   display: flex;
   align-items: center;
@@ -226,6 +231,11 @@ footer a {
   flex-direction: row;
   gap: 10%;
   padding: 10px 0;
+}
+
+.bottom-footer a:hover {
+  color: var(--orangelight);
+  text-decoration: underline;
 }
 
 

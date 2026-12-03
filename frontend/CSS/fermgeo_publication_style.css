@@ -160,6 +160,11 @@ footer a {
   text-decoration: none; 
   color: var(--white);
 }
+
+.footer-nav a:hover {
+  color: var(--orangelight);
+  text-decoration: underline;
+}
 .footer-nav {
   display: flex;
   flex-direction: row;
@@ -181,6 +186,11 @@ footer a {
   flex-direction: row;
   gap: 10%;
   padding: 10px 0;
+}
+
+.bottom-footer a:hover {
+  color: var(--orangelight);
+  text-decoration: underline;
 }
 
 

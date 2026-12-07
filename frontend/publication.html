@@ -17,14 +17,14 @@
             <div class="header-right">
                 <!-- top bar-->
                 <div class="top-links">
-                    <button class="top-btn">Mon compte</button>
+                    <button class="top-btn" id="mon-compte">Mon compte</button>
                 </div>
                 <!-- bottom bar-->
                 <nav class="bottom-links">
                     <a href="accueil.html" >Accueil</a>  <!--- #: Placeholder link -->
                     <a href="annonces.html" >Annonces</a>
-                    <a href="#">A propos</a>
-                    <a href="#">English</a>
+                    <a href="#" id="a-propos">A propos</a>
+                    <a href="#" id="english">English</a>
                 </nav>
             </div>
         </header>
@@ -52,7 +52,7 @@
                     <label for="nom">Description</label>
                     <input type="text" id="descriptions" name="description" placeholder="Recoltee ce matin" required>
 
-                    <button type="submit" id="submit">Publier l'annonce</button>
+                    <button type="submit" id="submit-annonce">Publier l'annonce</button>
                 </form>
             </section>
         </main>
@@ -62,14 +62,15 @@
                 <img src="images/logo_fermgeo.png" alt="fermgeo icon">
                 <a href="accueil.html">Accueil</a>
                 <a href="annonces.html">Annonces</a>
-                <a href="#">A propos</a>
+                <a href="#" id="a-propos1">A propos</a>
             </nav>
             <section class="bottom-footer">
                 <small>© Copyright 2026 All Rights Reserved • Terms and conditions</small>
-                <small><a href="#">À propos de nous</a></small>
-                <small><a href="#">Centre d'aide</a></small>
-                <small><a href="#">Contactez-nous</a></small>
+                <small><a href="#" id="a-propos-nous">À propos de nous</a></small>
+                <small><a href="#" id="centre-d-aide">Centre d'aide</a></small>
+                <small><a href="#" id="contactez-nous">Contactez-nous</a></small>
             </section>
         </footer>
+        <script src="Javascript/publication.js"></script>
     </body>
 </html>

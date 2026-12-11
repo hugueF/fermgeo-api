@@ -38,6 +38,7 @@ async def creer_annonce(annonce: AnnonceBase, db: Session = Depends(get_db)):
     annonce_sql = Annonce(
         produit=annonce.produit,
         quantite=annonce.quantite,
+        prix=annonce.prix,
         #lat=annonce.lat,
         #long=annonce.long,
         #date =annonce.date,
@@ -79,7 +80,7 @@ async def lire_annonces(produit: str | None = None, db: Session = Depends(get_db
     return query.all()
 
 #Cette route est utilisée pour mettre a jour le statut ou le titre d une annonce precise. 
-@router.patch("/annonces/{annonce_id}")
+@router.patch("/{annonce_id}")
 async def mise_a_jour_annonce(annonce_id: int, annonce_update: AnnonceUpdate, db: Session = Depends(get_db)):
     # Recherche de l annonce
     annonce = db.query(Annonce).filter(Annonce.id == annonce_id).first()

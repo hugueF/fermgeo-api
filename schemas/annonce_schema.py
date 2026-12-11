@@ -1,4 +1,4 @@
-import datetime
+#import datetime
 from typing import Optional
 from pydantic import BaseModel, Field, ConfigDict  
 
@@ -33,7 +33,8 @@ class AnnonceBase(BaseModel):
         }
     )
 
-# Modèle pour la mise a jour (hérite de TaskBase)
-class AnnonceUpdate(BaseModel):
+# Modèle pour la mise a jour (hérite de AnnonceBase)
+class AnnonceUpdate(AnnonceBase):
     ''' Mettre a jour un champ specifique'''
     quantite: Optional[float] = Field(None, gt=0)
+    prix: Optional[float] = Field(None, gt=0)

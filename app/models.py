@@ -13,6 +13,7 @@ class Annonce(Base):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     produit: Mapped[str] = mapped_column(String, nullable=False)
     quantite: Mapped[int] = mapped_column(Integer, nullable=True)
+    prix: Mapped[float] = mapped_column(Float, nullable=False)
     #date: Mapped[datetime] = mapped_column(DateTime, nullable=False)
     #lat: Mapped[float] = mapped_column(Float, nullable=True)
     #long: Mapped[float] = mapped_column(Float, nullable=True) 

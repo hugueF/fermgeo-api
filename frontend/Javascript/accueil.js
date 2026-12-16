@@ -1,45 +1,72 @@
-// This file is for the JavaScript code of the homepage of the website. It is loaded when the page is loaded.
-window.addEventListener("load", function () {
-    setupButtons()
+window.addEventListener("DOMContentLoaded", function () {
+    setupButtons();
+    chargerAnnonces();
 });
 
-/*Setup event listeners for all buttons */
+/* Setup event listeners for all buttons */
 function setupButtons() {
-  const inscriptionButton = document.getElementById("s-inscrire");
-  const connexionButton = document.getElementById("s-connecter");
-  const annonceButton = document.getElementById("p-annonce");
-  const aProposButton = document.getElementById("a-propos");
-  const aProposButton1 = document.getElementById("a-propos1");
-  const englishButton = document.getElementById("english");
-  const aProposNousButton = document.getElementById("a-propos-nous");
-  const centreDAideButton = document.getElementById("centre-d-aide");
-  const contactezNousButton = document.getElementById("contactez-nous");
+    
+    const messages = {
+        "mon-compte": "Mon compte",
+        "a-propos": "À propos",
+        "a-propos1": "À propos",
+        "english": "English",
+        "a-propos-nous": "À propos de nous",
+        "centre-d-aide": "Centre d'aide",
+        "contactez-nous": "Contactez-nous"
+    };
 
-    annonceButton.addEventListener("click", function () {
-        window.location.href = "publication.html"; // Redirect to the publication page
-    });
-    inscriptionButton.addEventListener("click", function() {
-        alert("La page « S'inscrire » sera bientôt disponible!");
-    });
-    connexionButton.addEventListener("click", function () {
-        alert("La page « Se connecter » sera bientôt disponible!");
-    });
-    aProposButton.addEventListener("click", function () {
-        alert("La page « À propos » sera bientôt disponible!");
-    });
-    englishButton.addEventListener("click", function () {
-        alert("La page « English » sera bientôt disponible!");
-    });
-    aProposNousButton.addEventListener("click", function () {
-        alert("La page « À propos de nous » sera bientôt disponible!");
-    });
-    centreDAideButton.addEventListener("click", function () {
-        alert("La page « Centre d'aide » sera bientôt disponible!");
-    });
-    contactezNousButton.addEventListener("click", function () {
-        alert("La page « Contactez-nous » sera bientôt disponible!");
-    });
-    aProposButton1.addEventListener("click", function () {
-        alert("La page « À propos » sera bientôt disponible!");
-    });
+    for (const [id, nomPage] of Object.entries(messages)) {
+        const bouton = document.getElementById(id);
+        if (bouton) {
+            bouton.addEventListener("click", function () {
+                alert(`La page « ${nomPage} » sera bientôt disponible!`);
+            });
+        }
+    }
+}
+
+async function chargerAnnonces(event) {
+
+    // Code pour charger les annonces
+    try {
+        const response = await fetch("http://127.0.0.1:8000/annonces/"); //permet de récupérer les données de l'API FastAPI. L'URL "http://
+
+        if (!response.ok) { // Vérifie si la réponse est correcte (code HTTP 200)
+            throw new Error(`Erreur HTTP : ${response.status}`); // Si la réponse n'est pas correcte, une erreur est levée avec le code HTTP de la réponse pour faciliter le débogage.
+        }
+
+        const annonces = await response.json(); // Convertit la réponse en JSON pour obtenir les données des annonces
+
+        console.log(annonces); // Affiche les données des annonces dans la console pour le débogage
+
+        const annonceContainer = document.getElementById("annonce-bloc"); // Récupère l'élément <div> où les annonces seront affichées
+        console.log(annonceContainer);
+
+        annonceContainer.innerHTML = ""; // Vide le contenu actuel du <div> pour éviter d'afficher des annonces en double
+        // Sélectionne uniquement les 2 premières annonces (index 0 et 1)
+        const annoncesAccueil = annonces.slice(0, 2);
+
+        annoncesAccueil.forEach(annonce => { // Parcourt chaque annonce dans le tableau d'annonces récupéré    
+            const annonceHtml = `
+                <hr>
+                <div class="annonce" id="annonce-${annonce.id}">
+                    <div class="left-details-announce">
+                        <h3>${annonce.produit}</h3>
+                        <em>Recolte aujourd'hui a ${annonce.ville}</em>
+                        <p>Quantité: ${annonce.quantite} kg</p>
+                    </div>
+                    <div class="right-details-announce">
+                        <h3> ${annonce.prix} $ / kg </h3>
+                        <p><em>Publiée il y a </em></p>
+                        <button>Plus de détails</button>
+                    </div>
+                </div>
+            `;
+            annonceContainer.insertAdjacentHTML("beforeend", annonceHtml); // Ajoute l'annonce à la page
+            
+        });
+    } catch (error) {
+        console.error("Erreur lors du chargement des annonces :", error);
+    }
 }

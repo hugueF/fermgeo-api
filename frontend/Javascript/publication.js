@@ -9,6 +9,7 @@ window.addEventListener("DOMContentLoaded", function () {
 
 /* Setup event listeners for all buttons */
 function setupButtons() {
+    
     const messages = {
         "mon-compte": "Mon compte",
         "a-propos": "À propos",

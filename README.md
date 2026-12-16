@@ -10,7 +10,7 @@ pip install fastapi uvicorn
 ## Lancer le serveur local
 Pour démarrer le serveur en mode développement :
 ```bash
-uvicorn app.main:app --reload
+python uvicorn app.main:app --reload
 ```
 Ouvrez ensuite la page d'accueil à l'adresse http://127.0.0.1:8000/. Elle charge les annonces depuis l'API `/annonces/`; gardez le serveur démarré pendant la navigation.
 

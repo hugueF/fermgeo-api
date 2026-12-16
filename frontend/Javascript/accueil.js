@@ -13,7 +13,9 @@ function setupButtons() {
         "english": "English",
         "a-propos-nous": "À propos de nous",
         "centre-d-aide": "Centre d'aide",
-        "contactez-nous": "Contactez-nous"
+        "contactez-nous": "Contactez-nous",
+        "s-inscrire": "S'inscrire",
+        "s-connecter": "Se connecter",
     };
 
     for (const [id, nomPage] of Object.entries(messages)) {

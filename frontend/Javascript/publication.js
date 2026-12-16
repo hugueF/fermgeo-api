@@ -42,13 +42,13 @@ async function publicationAnnonce(event) {
     };
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/annonces/", {
+            const response = await fetch("/annonces/", {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(annonce)
-        });
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(annonce)
+    });
 
         if (response.ok) {
             event.target.reset();

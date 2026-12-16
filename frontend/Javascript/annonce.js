@@ -30,7 +30,7 @@ async function chargerAnnonces(event) {
 
     // Code pour charger les annonces
     try {
-        const response = await fetch("http://127.0.0.1:8000/annonces/"); //permet de récupérer les données de l'API FastAPI. L'URL "http://
+        const response = await fetch("/annonces/"); //permet de récupérer les données de l'API FastAPI.
 
         if (!response.ok) { // Vérifie si la réponse est correcte (code HTTP 200)
             throw new Error(`Erreur HTTP : ${response.status}`); // Si la réponse n'est pas correcte, une erreur est levée avec le code HTTP de la réponse pour faciliter le débogage.

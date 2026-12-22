@@ -39,11 +39,15 @@ async def creer_annonce(annonce: AnnonceBase, db: Session = Depends(get_db)):
         produit=annonce.produit,
         quantite=annonce.quantite,
         prix=annonce.prix,
-        #lat=annonce.lat,
-        #long=annonce.long,
         #date =annonce.date,
+        description = annonce.description,
         ville = annonce.ville,
-        description = annonce.description
+        adresse = annonce.adresse,
+        code_postal = annonce.code_postal,
+        lat=annonce.lat,
+        long=annonce.long,
+        contact = annonce.contact
+
     )
 
     # Ajout de l'annonce dans la base de données

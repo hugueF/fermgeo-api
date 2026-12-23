@@ -1,6 +1,8 @@
+/* global L */
 window.addEventListener("DOMContentLoaded", function () {
     setupButtons();
     chargerAnnonces();
+    chargerCarteAnnonces();
 });
 
 /* Setup event listeners for all buttons */
@@ -70,5 +72,53 @@ async function chargerAnnonces(event) {
         });
     } catch (error) {
         console.error("Erreur lors du chargement des annonces :", error);
+    }
+}
+
+async function chargerCarteAnnonces() {
+    const mapElement = document.getElementById("map");
+    if (!mapElement) return;
+
+    const map = L.map("map").setView([45.4215, -75.6972], 11);
+    const domaineTuiles = "tile.openstreetmap.org";
+
+    L.tileLayer(`https://{s}.${domaineTuiles}/{z}/{x}/{y}.png`, {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    try {
+        const response = await fetch("/annonces/");
+        const annonces = await response.json();
+        console.log(annonces.lat)
+        const marqueurs = [];
+
+        annonces.forEach((annonce) => {
+           
+            if (annonce.lat !== null && annonce.long !== null) {
+                const marker = L.circleMarker([annonce.lat, annonce.long], {
+                    radius: 10,
+                    fillColor: "#16497B", 
+                    color: "#ffffff",     // Bordure blanche
+                    weight: 1,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                }).addTo(map);
+                marker.bindPopup(`
+                    <strong>🌱 ${annonce.produit}</strong><br>
+                    Quantité : ${annonce.quantite}<br>
+                    Prix : ${annonce.prix} $<br>
+                    📍 ${annonce.adresse}, ${annonce.ville} (${annonce.code_postal})<br>
+                    📞 ${annonce.contact}
+                `);
+                marqueurs.push(marker);
+            }
+        });
+
+        if (marqueurs.length > 0) {
+            const groupe = L.featureGroup(marqueurs);
+            map.fitBounds(groupe.getBounds(), { padding:[40, 40], maxZoom: 13 });
+        }
+    } catch (erreur) {
+        console.error("Erreur lors du chargement de la carte :", erreur);
     }
 }

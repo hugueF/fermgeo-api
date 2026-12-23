@@ -32,8 +32,8 @@ function setupButtons() {
 
 /* Fonction utilitaire pour convertir l'adresse en lat et long */
 async function obtenirCoordonnees(adresse, ville, codePostal) {
-    // Assure-toi que ces 3 lignes sont exactement comme ceci dans publication.js :
-    const domaine = "nominatim.openstreetmap.org";
+    
+    const domaine = "nominatim.openstreetmap.org"; 
     const chemin = "/search?format=json&limit=1&q=";
     const urlBase = "https://" + domaine + chemin;
 

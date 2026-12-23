@@ -4,6 +4,7 @@
         <title>FermGeo - Accueil </title>
         <link rel="icon" type="image/png" href="images/logo_fermgeo.png">
         <link rel="stylesheet" href="CSS/fermgeo_accueil_style.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
@@ -39,13 +40,9 @@
             </section>
             <!--SECTION 2: Map-->
             <section class="map-section">
-                <iframe
-                    width="637.5"
-                    height="525"
-                    src="https://www.openstreetmap.org/export/embed?bbox=-75.79313278198244%2C45.381572435128284%2C-75.57237625122072%2C45.4635018552525&amp;layer=mapnik&amp;marker=45.42255200704734%2C-75.68275451660156"
-                    title="Map of available rides"
-                >
-                </iframe>
+                <div id="map" style="width: 100%; max-width: 637.5px; height: 525px; border-radius: 12px;">
+
+                </div>
                 <button id="agrandir-carte">Agrandir la carte</button>
             </section>
             <!--SECTION 3: Recents annoucements-->
@@ -70,6 +67,7 @@
                 <small><a href="#" id="contactez-nous">Contactez-nous</a></small>
             </section>
         </footer>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script src="Javascript/accueil.js"></script>
     </body>
 </html>

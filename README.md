@@ -20,7 +20,7 @@
 
 ## Current Architecture
 
-![Current FermGeo Architecture](assets/mermaid-diagram-architecture.png)
+![Current FermGeo Architecture](assets/mermaid-diagram-architecture-en.png)
 
 ### Tech Stack
 * **Backend:** Python, FastAPI, Pydantic (data validation), SQLAlchemy (ORM).

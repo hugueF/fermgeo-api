@@ -37,6 +37,7 @@ EN *[Read this README in english](/README.md)*
 - [x] **Géolocalisation interactive :** Affichage dynamique des points de vente d'Ottawa-Gatineau sur une carte OpenStreetMap (Leaflet) avec infobulles détaillées.
 - [x] **Fil d'actualité dynamique :** Rendu asynchrone des dernières annonces sur la page d'accueil via JavaScript.
 - [x] **Déploiement continu :** Mise en production automatisée sur Render à chaque mise à jour de la branche principale.
+- [x] **Intégration Continue (CI/CD) :** Mise en place d'un pipeline **GitHub Actions** exécutant automatiquement une suite de tests unitaires et d'intégration (`pytest`) à chaque `git push`.
 
 ---
 
@@ -47,7 +48,6 @@ Afin de préparer l'application à une mise à l'échelle en production, voici l
 
 - [ ] **Persistance des données Cloud :** Migration de SQLite vers une instance **PostgreSQL** managée dans le cloud avec gestion des migrations via **Alembic** et sécurisation des secrets (`.env`).
 - [ ] **Conteneurisation :** Création d'un `Dockerfile` multi-étapes et d'un `docker-compose.yml` pour isoler l'API et la base de données dans des environnements reproductibles.
-- [ ] **Intégration Continue (CI/CD) :** Mise en place d'un pipeline **GitHub Actions** exécutant automatiquement une suite de tests unitaires et d'intégration (`pytest`) à chaque `git push`.
 - [ ] **Sécurisation de l'API :** Ajout de la limitation de débit (*Rate Limiting*), configuration stricte des règles CORS et authentification par jetons JWT.
 
 ---

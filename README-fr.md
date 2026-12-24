@@ -83,8 +83,8 @@ Afin de préparer l'application à une mise à l'échelle en production, voici l
 
 ## Liens utiles (Local & Production)
 
-* **Page d'accueil (Local) :** `http://127.0.0` (charge les annonces depuis `/annonces/`)
-* **Documentation interactive (Swagger) :** `http://127.0.0`
+* **Page d'accueil (Local) :** `(http://127.0.0.1:8000/accueil.html)` (charger la page d'accueil)
+* **Documentation interactive (Swagger) :** `http://127.0.0.1:8000/docs`
 
 ---
 

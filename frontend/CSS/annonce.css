@@ -4,8 +4,8 @@
    fermGeo colours */
 :root {
   --blue: #1F4F8C;      /* Primary Blue: important actions */
+  --bluefonce: #16497B;  /*scrollbar thumb hover color */
   --orange:#E67E4A;  /* Primary Orange: important actions */
-   --bluefonce: #16497B;  /*scrollbar thumb hover color */
   --orangelight:#F6A77A;  /* Primary Orange Light: hover effect */
   --white: #ffffff;
 }
@@ -113,40 +113,37 @@ main h1{
   text-align: center;
 }
 
-/* ---------- Map section ---------- */
-.map-section{
+/* ---------- Search section ---------- */
+.search-section{
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 15px; /* space between buttons */
+  padding: 10px 25px;
 }
-
-#map {
-    position: relative;
-    z-index: 1; /* Garde la carte en dessous de ton menu de navigation */
-     margin: 20px auto; /* Center the button */
-    width: 100%;
-    max-width: 637.5px;
-    height: 525px;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-
-.map-section button {
+.search-bar{
   display: flex;
-  margin: 20px auto; /* Center the button */
-  margin-top: 10px;
-  background-color: var(--white);
-  color: var(--orange);
-  border: bold;
-  border-radius: 10px;
-  padding: 10px 20px;
-  font-weight: bold;
-  font-family: 'Poppins', sans-serif;
-  cursor: pointer;
+  justify-content: center;
+  width: 100%;
+  margin: 20px 0;
 }
-.map-section button:hover {
-  color: var(--blue);
-  border: 1px solid ;
+.search-bar input {
+  width: 85%; 
+  max-width: 100%; 
+  height: 40px; 
+  border: 2px solid ; 
+  border-radius: 50px; 
+  text-align: left; 
+  padding-left: 15px;
+  font-size: 20px; 
+  font-weight: bold; 
+  outline: none; 
+}
+
+/* Couleur orange spécifique pour le texte indicatif (placeholder) */
+.search-bar input::placeholder {
+  color: var(--orange);
+  opacity: 1;
 }
 
 /* ---------- Announcements section ---------- */
@@ -175,6 +172,7 @@ main h1{
   flex-direction: column;
   align-items: flex-end;
   gap: 1px; /* space between the price, duration and the button */
+  margin-right: 20px;
 }
 .right-details-announce h3 {
   margin: 0;
@@ -195,24 +193,39 @@ main h1{
   border: 1px solid var(--bluefonce);
 }
 
+.left-details-announce {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px; /* space between the price, duration and the button */
+  margin-left: 20px;
+}
+
 /* ---------- Footer ---------- */
 footer {
   background-color: var(--blue);
   font-family: 'Poppins', sans-serif;
   color: var(--white);
-  font-size: 13px;
+  font-size: 14px;
+  padding: 25px 40px; /* Add comfortable inner spacing around the footer */
+  margin-top: 40px;
 }
+
 footer a {
   text-decoration: none; 
   color: var(--white);
+  transition: color 0.2s ease;
 }
+
 .footer-nav {
   display: flex;
   flex-direction: row;
+  justify-content: space-between;
   align-items: center;
-  gap: 20%; /* space between the logo and the links */
-  padding: 10px 0;
+  width: 100%; /* Full width like the header */
+  padding: 0 0 20px 0;
   list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer-nav a:hover {
@@ -220,24 +233,28 @@ footer a {
   text-decoration: underline;
 }
 
-.footer-nav img{
-  display: flex;
-  align-items: center;
-  background-color: var(--blue);
-  height: 50px;
+.footer-nav img {
+  display: block;
+  background-color: var(--white); /* Clean white badge behind logo */
+  padding: 5px;
+  border-radius: 8px;
+  height: 55px;
 }
 
 .bottom-footer {
   display: flex;
   flex-direction: row;
-  gap: 10%;
-  padding: 10px 0;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; /* Full width like the header */
+  padding-top: 20px;
+  font-size: 13px;
 }
-
 .bottom-footer a:hover {
   color: var(--orangelight);
   text-decoration: underline;
 }
+
 
 
 /* ---------- Custom Scrollbar ---------- */
@@ -265,4 +282,140 @@ footer a {
 html {
   scrollbar-color: var(--blue) var(--white); /* 1er : couleur du curseur, 2e : couleur du fond */
   scrollbar-width: auto;
+}
+
+
+
+
+/* Global reset to include padding and borders within element dimensions */
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Tablets & Mobile Devices - max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* --- Global Layout --- */
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent unwanted horizontal scrolling */
+  }
+
+  /* --- Header & Navigation --- */
+  .navbar {
+    flex-direction: column; /* Stack logo above navigation links */
+    align-items: center;
+  }
+
+  .logo-container {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .logo-container img {
+    height: 75px; /* Scale down logo for smaller screens */
+  }
+
+  .header-right {
+    width: 100%;
+  }
+
+  .top-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    gap: 10px;
+  }
+
+  .top-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .bottom-links {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  .bottom-links a {
+    font-size: 16px;
+  }
+
+  /* --- Main Content & Intro --- */
+  main h1 {
+    font-size: 24px;
+    padding: 0 15px;
+  }
+
+  .intro-section p {
+    padding: 0 15px;
+    font-size: 14px;
+  }
+
+  /* --- Search Section --- */
+  .search-section {
+    padding: 10px 15px;
+    gap: 10px;
+  }
+
+  .search-bar {
+    margin: 10px 0;
+  }
+
+  .search-bar input {
+    width: 100%; /* Expand search input to fill container on mobile */
+    font-size: 16px; /* Prevent auto-zoom on iOS devices */
+    height: 42px;
+  }
+
+  /* --- Announcements Section --- */
+  .announcements-section h2 {
+    margin-left: 15px;
+    font-size: 18px;
+  }
+
+  .annonce {
+    flex-direction: column; /* Stack announcement details vertically */
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0 15px;
+  }
+
+  .left-details-announce {
+    margin-left: 0;
+  }
+
+  /* Stack price, date, and details button cleanly on the left */
+  .right-details-announce {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-right: 0;
+  }
+
+  /* Tighten vertical spacing inside announcement cards on mobile */
+  .annonce p, .annonce h3 {
+    margin: 4px 0;
+  }
+
+  /* --- Footer --- */
+  .footer-nav {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .bottom-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 10px 15px 20px;
+  }
 }

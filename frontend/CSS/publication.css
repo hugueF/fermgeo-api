@@ -154,40 +154,50 @@ footer {
   background-color: var(--blue);
   font-family: 'Poppins', sans-serif;
   color: var(--white);
-  font-size: 13px;
+  font-size: 14px;
+  padding: 25px 40px; /* Add comfortable inner spacing around the footer */
+  margin-top: 40px;
 }
+
 footer a {
   text-decoration: none; 
   color: var(--white);
+  transition: color 0.2s ease;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; /* Full width like the header */
+  padding: 0 0 20px 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footer-nav a:hover {
   color: var(--orangelight);
   text-decoration: underline;
 }
-.footer-nav {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 20%; /* space between the logo and the links */
-  padding: 10px 0;
-  list-style: none;
-}
 
-.footer-nav img{
-  display: flex;
-  align-items: center;
-  background-color: var(--blue);
-  height: 50px;
+.footer-nav img {
+  display: block;
+  background-color: var(--white); /* Clean white badge behind logo */
+  padding: 5px;
+  border-radius: 8px;
+  height: 55px;
 }
 
 .bottom-footer {
   display: flex;
   flex-direction: row;
-  gap: 10%;
-  padding: 10px 0;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%; /* Full width like the header */
+  padding-top: 20px;
+  font-size: 13px;
 }
-
 .bottom-footer a:hover {
   color: var(--orangelight);
   text-decoration: underline;
@@ -219,4 +229,107 @@ footer a {
 html {
   scrollbar-color: var(--blue) var(--white); /* 1er : couleur du curseur, 2e : couleur du fond */
   scrollbar-width: auto;
+}
+
+
+
+/* Global reset to include padding and borders within element dimensions */
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Tablets & Mobile Devices - max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+  /* --- Global Layout --- */
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+  }
+
+  /* --- Header & Navigation --- */
+  .navbar {
+    flex-direction: column; /* Stack logo on top of navigation links */
+    align-items: center;
+  }
+
+  .logo-container {
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .logo-container img {
+    height: 75px; /* Slightly smaller logo on mobile */
+  }
+
+  .header-right {
+    width: 100%;
+  }
+
+  .top-links {
+    justify-content: center; /* Center top action buttons */
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    gap: 10px;
+  }
+
+  .top-btn {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .bottom-links {
+    flex-wrap: wrap; /* Allow navigation links to wrap cleanly */
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  .bottom-links a {
+    font-size: 16px; /* Reduce link size for smaller screens */
+  }
+
+
+  /* --- Main Content --- */
+  main h1 {
+    font-size: 24px;
+    padding: 0 15px;
+  }
+
+  /* --- Announcement Publication Form --- */
+  .product-form {
+    width: 92%; /* Expand form from 50% to fit mobile screens comfortably */
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .product-form input,
+  .product-form textarea {
+    font-size: 16px; /* Prevent automatic zoom on iOS when typing */
+    width: 100%;
+  }
+
+  .product-form button {
+    margin-top: 20px;
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  /* --- Footer --- */
+  .footer-nav {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .bottom-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 10px 15px 20px;
+  }
 }

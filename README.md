@@ -83,8 +83,8 @@ To prepare the application for production scaling, the following infrastructure 
 
 ## Useful Links (Local & Production)
 
-* **Homepage (Local):** `http://127.0.0.1:8000` (loads listings from `/annonces/`)
-* **Interactive API Docs (Swagger):** `http://127.0.0`
+* **Homepage (Local):** `http://127.0.0.1:8000/accueil.html` (loads homepage)
+* **Interactive API Docs (Swagger):** `(http://127.0.0.1:8000/docs)`
 
 ---
 

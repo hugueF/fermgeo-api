@@ -37,6 +37,7 @@
 - [x] **Interactive Geolocation:** Dynamic display of local points of sale across Ottawa-Gatineau on an OpenStreetMap (Leaflet) map with detailed popups.
 - [x] **Dynamic Feed:** Asynchronous rendering of the latest listings on the homepage using JavaScript.
 - [x] **Continuous Deployment:** Automated production deployment on Render on every push to the main branch.
+- [x] **Continuous Integration (CI/CD):** Implement a **GitHub Actions** pipeline to automatically run unit and integration test suites (`pytest`) on every `git push`.
 
 ---
 
@@ -47,7 +48,6 @@ To prepare the application for production scaling, the following infrastructure 
 
 - [ ] **Cloud Data Persistence:** Migrate from SQLite to a managed **PostgreSQL** cloud instance with schema migrations via **Alembic** and environment variable security (`.env`).
 - [ ] **Containerization:** Create a multi-stage `Dockerfile` and a `docker-compose.yml` to isolate the API and database in reproducible environments.
-- [ ] **Continuous Integration (CI/CD):** Implement a **GitHub Actions** pipeline to automatically run unit and integration test suites (`pytest`) on every `git push`.
 - [ ] **API Security:** Add rate limiting, strict CORS policies, and JWT-based authentication.
 
 ---

@@ -1,93 +1,95 @@
 # fermgeo-api
 
-**Backend FastAPI et carte interactive pour la découverte en temps réel de produits agricoles locaux dans la région d'Ottawa-Gatineau.**
+🇫🇷 *[Lire ce README en français](/README-fr.md)*
 
-* **Application en ligne :** [https://fermgeo-api.onrender.com](https://fermgeo-api.onrender.com)
-* **Statut du projet :** En développement actif (*Architecture initiale déployée — Migration Cloud en cours*)
+**FastAPI backend and interactive map for real-time discovery of local agricultural products in the Ottawa-Gatineau region.**
 
----
+* **Live Application:** [https://fermgeo-api.onrender.com](https://fermgeo-api.onrender.com)
+* **Project Status:** Active Development (*Initial architecture deployed — Cloud migration in progress*)
 
-## Objectif du projet
-![Aperçu de l'interface FermGeo](assets/apercu-accueil.png)
-
-**FermGeo** connecte les producteurs locaux et les acheteurs d'Ottawa-Gatineau grâce à une interface cartographique interactive. D'un point de vue technique, ce projet me sert de laboratoire pratique pour concevoir, déployer et faire évoluer une application web vers une **architecture Cloud moderne, résiliente et automatisée**.
+> *Note: The user interface is currently in French, targeting local agricultural producers and consumers in the Ottawa-Gatineau area.*
 
 ---
 
-## Architecture actuelle
+## Project Objective
+![FermGeo UI Preview](assets/apercu-accueil.png)
 
-![Architecture actuelle de FermGeo](assets/mermaid-diagram-architecture.png)
-
-
-
-### Stack technique
-* **Backend :** Python, FastAPI, Pydantic (validation des données), SQLAlchemy (ORM).
-* **Frontend :** HTML5, CSS3, JavaScript (Vanilla ES6+ `fetch`), Leaflet.js (cartographie OpenStreetMap).
-* **Base de données :** SQLite (environnement de développement initial).
-* **Déploiement :** Render (intégration continue depuis GitHub).
+**FermGeo** connects local producers and buyers in the Ottawa-Gatineau region through an interactive mapping interface. From a technical standpoint, this project serves as a hands-on lab to design, deploy, and scale a web application toward a **modern, resilient, and automated Cloud architecture**.
 
 ---
 
-## Fonctionnalités implémentées
-![Flux de création d'une annonce](assets/mermaid-diagram-flux-publication.png)
+## Current Architecture
 
-- [x] **API REST complète :** Création et récupération d'annonces (`produit`, `quantité`, `ville`, `coordonnées GPS`, `date`) et point de contrôle de santé (`/health`).
-- [x] **Géolocalisation interactive :** Affichage dynamique des points de vente d'Ottawa-Gatineau sur une carte OpenStreetMap (Leaflet) avec infobulles détaillées.
-- [x] **Fil d'actualité dynamique :** Rendu asynchrone des dernières annonces sur la page d'accueil via JavaScript.
-- [x] **Déploiement continu :** Mise en production automatisée sur Render à chaque mise à jour de la branche principale.
+![Current FermGeo Architecture](assets/mermaid-diagram-architecture.png)
 
----
-
-## Feuille de route : Évolution vers le Cloud (Roadmap)
-![Architecture cible Cloud](assets/mermaid-diagram-architecture_cible.png)
-
-Afin de préparer l'application à une mise à l'échelle en production, voici les prochaines briques d'infrastructure prévues :
-
-- [ ] **Persistance des données Cloud :** Migration de SQLite vers une instance **PostgreSQL** managée dans le cloud avec gestion des migrations via **Alembic** et sécurisation des secrets (`.env`).
-- [ ] **Conteneurisation :** Création d'un `Dockerfile` multi-étapes et d'un `docker-compose.yml` pour isoler l'API et la base de données dans des environnements reproductibles.
-- [ ] **Intégration Continue (CI/CD) :** Mise en place d'un pipeline **GitHub Actions** exécutant automatiquement une suite de tests unitaires et d'intégration (`pytest`) à chaque `git push`.
-- [ ] **Sécurisation de l'API :** Ajout de la limitation de débit (*Rate Limiting*), configuration stricte des règles CORS et authentification par jetons JWT.
+### Tech Stack
+* **Backend:** Python, FastAPI, Pydantic (data validation), SQLAlchemy (ORM).
+* **Frontend:** HTML5, CSS3, JavaScript (Vanilla ES6+ `fetch`), Leaflet.js (OpenStreetMap mapping).
+* **Database:** SQLite (initial development environment).
+* **Deployment:** Render (continuous deployment from GitHub).
 
 ---
 
-## Installation et exécution en local
+## Implemented Features
+![Listing Creation Flow](assets/mermaid-diagram-flux-publication-en.png)
 
-1. **Cloner le dépôt :**
+- [x] **Complete REST API:** Creation and retrieval of product listings (`product`, `quantity`, `city`, `GPS coordinates`, `date`) and health check endpoint (`/health`).
+- [x] **Interactive Geolocation:** Dynamic display of local points of sale across Ottawa-Gatineau on an OpenStreetMap (Leaflet) map with detailed popups.
+- [x] **Dynamic Feed:** Asynchronous rendering of the latest listings on the homepage using JavaScript.
+- [x] **Continuous Deployment:** Automated production deployment on Render on every push to the main branch.
+
+---
+
+## Roadmap: Cloud Evolution
+![Target Cloud Architecture](assets/mermaid-diagram-architecture_cible-en.png)
+
+To prepare the application for production scaling, the following infrastructure milestones are planned:
+
+- [ ] **Cloud Data Persistence:** Migrate from SQLite to a managed **PostgreSQL** cloud instance with schema migrations via **Alembic** and environment variable security (`.env`).
+- [ ] **Containerization:** Create a multi-stage `Dockerfile` and a `docker-compose.yml` to isolate the API and database in reproducible environments.
+- [ ] **Continuous Integration (CI/CD):** Implement a **GitHub Actions** pipeline to automatically run unit and integration test suites (`pytest`) on every `git push`.
+- [ ] **API Security:** Add rate limiting, strict CORS policies, and JWT-based authentication.
+
+---
+
+## Local Installation & Setup
+
+1. **Clone the repository:**
    ```bash
    git clone https://github.com
    cd fermgeo
    ```
 
-2. **Créer et activer un environnement virtuel :**
+2. **Create and activate a virtual environment:**
    ```bash
    python -m venv .venv
-   # Sur Windows :
+   # On Windows:
    .venv\Scripts\activate
-   # Sur macOS / Linux :
+   # On macOS / Linux:
    source .venv/bin/activate
    ```
 
-3. **Installer les dépendances :**
+3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
-   *(Ou manuellement : `pip install fastapi uvicorn sqlalchemy`)*
+   *(Or manually: `pip install fastapi uvicorn sqlalchemy`)*
 
-4. **Lancer le serveur local :**
+4. **Start the local server:**
    ```bash
    python -m uvicorn app.main:app --reload
    ```
-   Gardez le serveur démarré pendant la navigation.
+   Keep the server running while browsing the application.
 
-## Liens utiles (Local & Production)
+## Useful Links (Local & Production)
 
-* **Page d'accueil (Local) :** `http://127.0.0` (charge les annonces depuis `/annonces/`)
-* **État de santé de l'API (`/health`) :** `http://127.0.0` | [Version en ligne](https://onrender.com)
-* **Documentation interactive (Swagger) :** `http://127.0.0` | [Version en ligne](https://onrender.com)
+* **Homepage (Local):** `http://127.0.0.1:8000` (loads listings from `/annonces/`)
+* **API Health Check (`/health`):** `http://127.0.0` | [Live Version](https://onrender.com)
+* **Interactive API Docs (Swagger):** `http://127.0.0` | [Live Version](https://onrender.com)
 
 ---
 
-## Auteur
+## Author
 
-**Hugues Franklin** — Étudiant en Génie logiciel (1re année coop) à l'Université d'Ottawa  
-* [Profil GitHub](https://github.com/hugueF)
+**Hugues Franklin** — 1st-Year Software Engineering (CO-OP) Student at the University of Ottawa  
+* [GitHub Profile](https://github.com/hugueF)

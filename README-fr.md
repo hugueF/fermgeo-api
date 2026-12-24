@@ -84,8 +84,7 @@ Afin de préparer l'application à une mise à l'échelle en production, voici l
 ## Liens utiles (Local & Production)
 
 * **Page d'accueil (Local) :** `http://127.0.0` (charge les annonces depuis `/annonces/`)
-* **État de santé de l'API (`/health`) :** `http://127.0.0` | [Version en ligne](https://onrender.com)
-* **Documentation interactive (Swagger) :** `http://127.0.0` | [Version en ligne](https://onrender.com)
+* **Documentation interactive (Swagger) :** `http://127.0.0`
 
 ---
 

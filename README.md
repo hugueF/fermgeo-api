@@ -84,8 +84,7 @@ To prepare the application for production scaling, the following infrastructure 
 ## Useful Links (Local & Production)
 
 * **Homepage (Local):** `http://127.0.0.1:8000` (loads listings from `/annonces/`)
-* **API Health Check (`/health`):** `http://127.0.0` | [Live Version](https://onrender.com)
-* **Interactive API Docs (Swagger):** `http://127.0.0` | [Live Version](https://onrender.com)
+* **Interactive API Docs (Swagger):** `http://127.0.0`
 
 ---
 

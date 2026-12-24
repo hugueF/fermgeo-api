@@ -8,6 +8,7 @@
 ---
 
 ## Objectif du projet
+![Aperçu de l'interface FermGeo](assets/apercu-accueil.png)
 
 **FermGeo** connecte les producteurs locaux et les acheteurs d'Ottawa-Gatineau grâce à une interface cartographique interactive. D'un point de vue technique, ce projet me sert de laboratoire pratique pour concevoir, déployer et faire évoluer une application web vers une **architecture Cloud moderne, résiliente et automatisée**.
 
@@ -15,7 +16,7 @@
 
 ## Architecture actuelle
 
-![Architecture actuelle de FermGeo](assets/architecture.png)
+![Architecture actuelle de FermGeo](assets/mermaid-diagram-architecture.png)
 
 
 
@@ -28,6 +29,7 @@
 ---
 
 ## Fonctionnalités implémentées
+![Flux de création d'une annonce](assets/mermaid-diagram-flux-publication.png)
 
 - [x] **API REST complète :** Création et récupération d'annonces (`produit`, `quantité`, `ville`, `coordonnées GPS`, `date`) et point de contrôle de santé (`/health`).
 - [x] **Géolocalisation interactive :** Affichage dynamique des points de vente d'Ottawa-Gatineau sur une carte OpenStreetMap (Leaflet) avec infobulles détaillées.
@@ -37,6 +39,7 @@
 ---
 
 ## Feuille de route : Évolution vers le Cloud (Roadmap)
+![Architecture cible Cloud](assets/mermaid-diagram-architecture_cible.png)
 
 Afin de préparer l'application à une mise à l'échelle en production, voici les prochaines briques d'infrastructure prévues :
 
@@ -86,5 +89,5 @@ Afin de préparer l'application à une mise à l'échelle en production, voici l
 
 ## Auteur
 
-**Hugues Franklin** — Étudiant en Génie logiciel (1re année) à l'Université d'Ottawa  
+**Hugues Franklin** — Étudiant en Génie logiciel (1re année coop) à l'Université d'Ottawa  
 * [Profil GitHub](https://github.com/hugueF)
